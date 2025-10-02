@@ -1,0 +1,184 @@
+/* Global reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
+}
+
+body {
+  background: linear-gradient(skyblue, #b3e5ff); /* osmon */
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+.Title {
+  font-size: 36px;
+  margin: 20px;
+  color: navy;
+  text-align: center;
+  text-shadow: 2px 2px 5px white;
+}
+
+/* === Bulutlar === */
+.cloud {
+  position: absolute;
+  top: 50px;
+  width: 120px;
+  height: 60px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: moveClouds 40s linear infinite;
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+}
+
+.cloud::before {
+  width: 80px;
+  height: 80px;
+  left: -40px;
+  top: -20px;
+}
+
+.cloud::after {
+  width: 80px;
+  height: 80px;
+  right: -40px;
+  top: -20px;
+}
+
+.cloud1 { top: 60px; left: -150px; animation-duration: 50s; }
+.cloud2 { top: 120px; left: -300px; animation-duration: 60s; }
+.cloud3 { top: 30px; left: -500px; animation-duration: 70s; }
+
+@keyframes moveClouds {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(120vw); }
+}
+
+/* === Yo‘l === */
+.road {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 200px;
+  background: #2b2b2b;
+  border-top: 10px solid green;  /* maysazor */
+  overflow: hidden;
+}
+
+/* Yo‘l chiziqlari */
+.road::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    white 0,
+    white 60px,
+    transparent 60px,
+    transparent 120px
+  );
+  animation: moveRoad 0.8s linear infinite;
+}
+
+@keyframes moveRoad {
+  0% { background-position: 0 0; }
+  100% { background-position: -120px 0; }
+}
+
+/* === Mashina === */
+.car {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: carJump 2s ease-in-out infinite;
+}
+
+/* Mashina tanasi */
+.car .body {
+  width: 180px;
+  height: 80px;
+  background: red;
+  border-radius: 15px 15px 25px 25px;
+  position: relative;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+}
+
+/* Oynalar */
+.car .body::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 20px;
+  width: 140px;
+  height: 35px;
+  background: lightblue;
+  border-radius: 8px;
+}
+
+/* Chiroqlar */
+.light {
+  position: absolute;
+  top: 25px;
+  right: -25px;
+  width: 0;
+  height: 0;
+  border-left: 60px solid rgba(255,255,100,0.6);
+  border-top: 20px solid transparent;
+  border-bottom: 20px solid transparent;
+  animation: blink 1s alternate infinite;
+}
+
+@keyframes blink {
+  0% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+/* G‘ildiraklar */
+.wheel {
+  width: 50px;
+  height: 50px;
+  background: black;
+  border-radius: 50%;
+  position: absolute;
+  bottom: -25px;
+  animation: spin 0.6s linear infinite;
+}
+
+.wheel::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  background: gray;
+  border-radius: 50%;
+  position: absolute;
+  top: 15px;
+  left: 15px;
+}
+
+.wheel.back { left: 15px; }
+.wheel.front { right: 15px; }
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Mashinaning sakrashi */
+@keyframes carJump {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-10px); }
+}
